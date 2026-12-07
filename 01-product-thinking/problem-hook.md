@@ -1,21 +1,13 @@
 # Problem Hook & Value Proposition (Module 1)
 
-> **Module 1 · ★ Deliverable 1.** Repo file `01-product-thinking/problem-hook.md`, part of your submission.
-> Do the lab in the **Module 1 · Lab 2 Guide** (linked from the Module 1 deck), then click **Copy as Markdown** and paste over this file, or click **Download .md** and upload the file here. Commit it either way.
-> It becomes the **Problem, Value & Hypothesis** slide of your Module 6 final deck. (Your Module 1 · Lab 1 discovery map lands in `strategic-map.md`.)
-> If we do nothing for 12 months, the company will…
-> The user is currently forced to…
-> We must solve [business risk] by addressing [user pain]…
-> For **[who]**, we will **[value]** because **[urgent why]**.
-
 ## Responses
-- **Chosen path (StreamLine, RouteLogic or your own):** _(not filled in)_
-- **Strategic crisis: if the company does nothing for 12 months, what happens to its market position?:** _(not filled in)_
-- **Moment of misery: what is the user doing outside the product because it is not serving them?:** _(not filled in)_
-- **Problem hook: the business risk and user pain in one urgent sentence:** _(not filled in)_
-- **Value proposition: the new value of your initiative, and why it is urgent to launch now:** _(not filled in)_
+- **Chosen path, which scenario are you committing to? (StreamLine or RouteLogic, or your own):** RouteLogic Velocity (B2B, usability risk).
+- **Strategic crisis, based on the brief, if the company does nothing for 12 months, what happens to its market position?:** If we do nothing for 12 months, the company will likely lose its largest enterprise account to the leaner competitor it is already trialing, and with it a reference customer that other enterprise buyers check before renewing. Frontline usage, already falling, keeps falling, so RouteLogic slides from "the operating system for logistics" to a back-office reporting tool while real-time dispatch, the daily work, moves to rivals. Once the daily workflow has gone, the reporting layer is easy to replace too.
+- **Moment of misery, what is the user likely doing outside the product (Google, spreadsheets, a competitor) because your tool isn’t serving them?:** The user is currently forced to run live disruptions outside RouteLogic. When a driver is late or a vehicle breaks down mid-route, the fleet coordinator calls or messages drivers directly and tracks the reassignments in a spreadsheet or on a whiteboard, because getting to a re-route in RouteLogic means clicking through compliance and reporting layers they never use. Afterwards they re-enter the changes into RouteLogic, so the system of record is always behind reality.
+- **Problem hook, summarize the business risk and user pain into one urgent sentence.:** We must stop our enterprise accounts from defecting to leaner rivals by fixing the moment that drives them away: frontline coordinators running time-critical dispatch on phones and spreadsheets because RouteLogic's enterprise layers slow every real-time decision.
+- **Value proposition, based on the proposed initiative (Spotlight or Velocity), what is the new value and why is it urgent to launch now?:** For frontline fleet coordinators at regional delivery companies, we will make real-time dispatch the fastest path in RouteLogic, with the core daily jobs (see the fleet, re-route, reassign, notify) a step away and enterprise compliance and reporting still there but out of their way, because our largest account is trialing a leaner competitor now, and every month coordinators spend in workarounds makes switching easier.
 
 ## Cold-read your own hook
-- **Is the business risk high enough to justify a new initiative?:** _(not filled in)_
-- **Is the moment of misery a systemic problem or an edge case?:** _(not filled in)_
-- **Does the value proposition remove the obstacle you identified?:** _(not filled in)_
+- **Is the business risk high enough to justify a new initiative, a high-stakes threat, or a minor inconvenience?:** Yes. It is a revenue and reputation threat, not an inconvenience: the largest account is actively trialing a competitor, frontline usage is in sharp decline, and the board is worried. Losing the biggest account would also weaken every other enterprise renewal.
+- **Is the moment of misery a systemic problem or just an edge case?:** Systemic. Disruptions happen every day in fleet operations, and the brief says the extra layers burden the 95% of customers who use RouteLogic daily, not a niche group. The open question to test in discovery is how often coordinators leave the product, and for which tasks.
+- **Does the value proposition actually remove the obstacle you identified, or is it a generic feature?:** Mostly. It targets the obstacle directly, the layers between a coordinator and a re-route, instead of adding a feature. The risk is that "fastest path" stays vague; Module 2 discovery has to show which core jobs matter most, and Module 3 has to define how we measure speed (for example, time from disruption to re-route).

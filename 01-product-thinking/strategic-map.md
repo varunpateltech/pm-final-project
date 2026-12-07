@@ -1,11 +1,7 @@
 # Strategic Discovery Map (Module 1)
 
-> **Module 1 · Lab 1.** Repo file `01-product-thinking/strategic-map.md`, part of your submission.
-> Do the lab in the **Module 1 · Lab 1 Guide** (linked from the Module 1 deck), then click **Copy as Markdown** and paste over this file, or click **Download .md** and upload the file here. Commit it either way.
-> It's the discovery groundwork behind your `problem-hook.md`.
-
 ## Responses
-- **A feature from the map you could not defend as a priority for a 12-week roadmap:** _(not filled in)_
-- **A feature that looks "correct" but has zero strategic weight:** _(not filled in)_
-- **V3 compared with your Step 1 baseline: what changed, and was it your PM knowledge that forced it to be useful?:** _(not filled in)_
-- **Key takeaway: how does this show the PM thinks while the AI executes?:** _(not filled in)_
+- **Write one feature from the map that, if an engineer asked “why is this a priority for our 12-week roadmap?”, you honestly could not give a strategic answer for.:** Friend challenges and leaderboards. The map gives no user who asked for competing on water, and no business goal it serves. If an engineer asked why it beats reminders or logging for the next 12 weeks, I would have no answer except "other apps have it."
+- **Write one feature that looks “correct” for the app but has zero strategic weight, you have no idea if it helps the company make money or whether a single user actually asked for it.:** The weekly hydration report with charts. Every tracker has one, so it looks like table stakes, but nothing on the map shows that users want to review a chart or that it moves retention or revenue. It is an output that fills a screen, not an answer to a need.
+- **Compare V3 to your Step 1 baseline. What changed, and is the output objectively better, did the AI get smarter, or did your added PM knowledge (JTBD, effort/impact, retention) force it to be useful?:** V1 was a feature list with no user, no priority and no reason, so every branch carried the same weight. V3 named a user (busy adults 25 to 40 who forget), started from their jobs and friction, ranked ideas by effort and impact, and flagged real tensions, such as paywalling the features that drive retention, and whether a formed habit means success or churn. The AI did not get smarter between the two runs. The prompt did: the audience, JTBD, effort/impact and retention lenses I added are what made the output usable. V3 cut leaderboards and themes for the same reason I could not defend them in Step 1.
+- **Key takeaway: how does this prove the PM’s role is to think while the AI’s role is to execute?:** The AI produces whatever structure you ask for, at any quality of thinking. Choosing the user, the problem and the trade-offs is the PM's judgment; without it the AI just produces a faster feature factory.
