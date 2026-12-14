@@ -1,6 +1,6 @@
 # Future-State Journey Map: RouteLogic Velocity
 
-**Persona:** Fleet dispatcher at a regional delivery company or 3PL, coordinating 20 to 40 drivers in real time.
+**Persona:** Fleet dispatcher at a regional delivery company or 3PL, coordinating a team of drivers in real time.
 **Goal:** Keep every route moving and every delivery on time, adjusting live to delays, breakdowns and failed drops.
 **Friction:** Reassignments take 8 to 15 minutes to reach drivers and the board shows stale status, so dispatch runs on WhatsApp and phone calls instead of RouteLogic.
 **Strategy:** Strip & accelerate. Reclaim operational simplicity by stripping away legacy noise and ensuring the tool is the fastest for everyday work.
