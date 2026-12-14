@@ -1,33 +1,28 @@
 # Hypothesis & Success Metrics (Module 3)
 
-> **Module 3 · ★ Deliverable 3.** Repo file `03-analytics/hypothesis-and-metrics.md`, part of your submission.
-> Do the lab in the **Module 3 · Lab Guide** (linked from the Module 3 deck), then click **Copy as Markdown** and paste over this file, or click **Download .md** and upload the file here. Commit it either way.
-> It feeds the **Problem, Value & Hypothesis** slide of your Module 6 final deck.
-> Based on [qual + quant evidence], I believe that [solving X] for [persona] will result in [outcome], as measured by a [X%] change in [success metric]. I will protect [guardrail metric] and make a go/no-go decision after [decision window].
-
 ## Pre-work · Hypothesis check
-- **Role: who you are solving for (from Module 2):** _(not filled in)_
-- **Goal: what this user is ultimately trying to achieve:** _(not filled in)_
-- **Friction / moment of misery: the specific pain blocking their goal:** _(not filled in)_
-- **Current workaround: the external tool or manual process they rely on (Module 2):** _(not filled in)_
-- **Problem hook: your one-sentence framing of the business crisis (Module 1):** _(not filled in)_
-- **Value proposition: the outcome your initiative promised to deliver (Module 1):** _(not filled in)_
+- **Role , who you are solving for (from M2):** Fleet dispatcher: the frontline coordinator who assigns and reassigns drivers' routes in real time. This is the "Coordinators" role in the Module 3 data.
+- **Goal , what this user is ultimately trying to achieve:** Get route changes to drivers in time to act on them, and trust the board to show the true status of every stop.
+- **Friction / moment of misery , the specific pain blocking their goal:** When they reassign a route, the driver doesn't see it for 8 to 15 minutes and gets no push notification (BUG-2044). Driver status also lags 20 to 60 minutes on the dashboard (BUG-2072), so they can't trust the board.
+- **Current workaround , the external tool or manual process they rely on (M2):** A WhatsApp group used "as the real system" (UXR-02), plus texts from drivers (UXR-01) and phone calls to the office (UXR-03).
+- **Problem Hook , your one-sentence framing of the business crisis (M1):** We must solve the risk of losing our largest enterprise account to a leaner competitor by addressing the frontline coordinators who run their most time-sensitive work in WhatsApp because RouteLogic slows them down.
+- **Value Proposition , the outcome your initiative promised to deliver (M1):** For frontline fleet coordinators, we will make RouteLogic the fastest tool for everyday work by stripping the distractions from the core daily actions and keeping the high-end enterprise capabilities available but out of their way, because our largest enterprise account is already trialing a leaner competitor.
 
 ## Read your data snapshots
-- **Funnel data: does it confirm your Module 2 friction point?:** _(not filled in)_
-- **Retention patterns: do they match the workaround your persona used?:** _(not filled in)_
-- **LTV gap and content mix: do they confirm the moment of misery your persona described?:** _(not filled in)_
-- **Tool adoption: does low adoption confirm your persona is burdened by tools they do not use?:** _(not filled in)_
-- **Workflow data: does it match the manual process you documented in Module 2?:** _(not filled in)_
-- **CSAT heatmap: which cell maps most directly to your persona's friction?:** _(not filled in)_
+- **Does the funnel data confirm your M2 friction point, or does it tell a different story? Note where the numbers align with the qualitative pain you found and where they diverge.:** Not applicable: StreamLine snapshot. My track is RouteLogic (Scenario B).
+- **Do the retention patterns align with the workaround your M2 persona used to find content? Note what the Mo. 0→1 drop suggests about the onboarding experience your persona described as frustrating.:** Not applicable: StreamLine snapshot. My track is RouteLogic (Scenario B).
+- **Does the LTV gap and the content mix (61% trending for Wanderers) confirm the moment of misery your persona described? Note which segment your persona is in and whether the data confirms their pain.:** Not applicable: StreamLine snapshot. My track is RouteLogic (Scenario B).
+- **Does the low adoption confirm your persona is burdened by tools they don’t use? Note whether the low scheduling adoption (42%) for coordinators matches your M2 moment of misery.:** Partly. Coordinators barely use Financial Reporting (8%) or AI Predictive ETAs (23%), which supports the view that the suite carries features the frontline doesn't need. The 42% scheduling adoption doesn't match my M2 moment of misery, which was about route reassignment, not shift scheduling. The data also adds nuance: 91% of coordinators use the Live Dispatch Board and 85% use the Route Optimizer, so they haven't abandoned the core tools. Their frustration may come from another part of the workflow.
+- **Does the workflow data match the manual process or hack you documented in M2? Note whether the specific drop-offs or time gaps explain why your persona avoids the digital tool.:** Partly. Assigning routes is slow (8.2 min vs a 4.0 min benchmark) and completion falls from 94% to 71% at that step, which fits the M2 picture of slow dispatch. But the snapshot doesn't measure the reassignment delay or WhatsApp use, so it can't confirm that workaround. The largest time gap is somewhere my M2 research didn't mention: logging compliance checks takes 14.6 min vs a 3.0 min benchmark (+11.6 min), and completion falls again from 71% to 48%. That is where I'm moving my focus.
+- **Look at the CSAT heatmap. Which specific cell most directly maps to your persona’s friction? Note how the NPS trend justifies the urgency of your M1 Problem Hook.:** Coordinators × Compliance, at 2.2. Coordinators rate Core Dispatch 4.1 (strong), so the dispatch tool itself isn't their weakest point. Their lowest score is Reporting (1.3), but only 8% of them use it, while 77% use the Compliance Checklist. The urgency holds: Coordinator NPS fell 30 points in two years, from +18 to -12, and 4 of 5 accounts now cite complexity as a churn reason, up from 1 of 8.
 
 ## Step 3 · Craft your hypothesis
-- **Qualitative evidence (Module 2): the specific friction for your persona:** _(not filled in)_
-- **Quantitative evidence (Module 3): the metric or data point that confirms the pain, with the number:** _(not filled in)_
-- **Persona: role, goal and the friction you confirmed:** _(not filled in)_
-- **Problem you are solving: one sentence on the friction this initiative removes:** _(not filled in)_
-- **Strategic outcome: the behavior change you expect, and how it maps to retention, revenue or churn:** _(not filled in)_
-- **Primary success metric: the leading indicator that tells you the gap is closing:** _(not filled in)_
-- **Guardrail metric: the metric that must not drop:** _(not filled in)_
-- **Decision window: how much time or data before you scale, pivot or kill:** _(not filled in)_
-- **Your full hypothesis sentence: name the metric, the persona and the outcome:** _(not filled in)_
+- **Qualitative evidence (from M2) , quote the specific friction / moment of misery for your persona:** "I reassign a route and the driver doesn't see it for ten, fifteen minutes. By then they've driven the wrong way. We keep a WhatsApp group as the real system." (UXR-02, fleet dispatcher.) An enterprise ops manager describes the wider cause: "It does everything, which is the problem." (UXR-04.) Neither mentions compliance checks, so that link comes from the M3 data.
+- **Quantitative evidence (from M3) , name the metric or data point that confirms the pain; cite the number:** Logging compliance checks takes coordinators 14.6 min vs a 3.0 min benchmark, and only 48% complete the step. Coordinators rate Compliance 2.2 out of 5.0. They lose 31 min a day to manual workarounds, up from about 9 min two years ago.
+- **Persona , role, goal, and the friction you confirmed in the reconciliation steps:** Fleet dispatcher (frontline coordinator) who needs to keep drivers on the right route in real time. Confirmed friction: administrative work inside the daily dispatch workflow, with compliance logging the largest time gap.
+- **Problem you are solving , one sentence describing the specific friction this initiative removes:** Coordinators spend nearly five times the benchmark logging compliance checks in the middle of their daily dispatch workflow, and more than half don't complete the step.
+- **Strategic outcome , what behaviour change do you expect, and how does it map to retention / revenue / churn?:** More coordinators complete their daily workflow inside RouteLogic and lose less time to manual workarounds. This should reduce churn risk, because 4 of 5 accounts now cite complexity as a churn reason.
+- **Primary success metric (initiative signal) , the leading indicator that tells you the gap is closing:** Share of coordinators who complete Log Compliance Checks: from 48% to about 64%, a 34% relative increase. The 34% is my target, not a forecast. I borrowed it from the Velocity pilot's +34% route-assign speed, which is a different metric.
+- **Guardrail metric (product signal) , the metric that must NOT drop; it protects your existing base:** Manager CSAT for Compliance, currently 3.9. Managers are satisfied with it today, so making it faster for coordinators must not make it worse for them.
+- **Decision window , how much time or data before you scale, pivot, or kill? minimum threshold to proceed?:** 30 days after launch to coordinators (my assumption; the course data doesn't set a window). Scale if completion reaches about 64% and Manager Compliance CSAT stays at 3.9 or higher. Pivot if completion rises but falls short of 64%, or if the guardrail drops. Kill if completion stays at 48% or lower.
+- **Draft your full hypothesis sentence , one to three sentences; quote the metric, name the persona, name the outcome:** Based on dispatchers running live work through WhatsApp (UXR-02) and coordinators taking 14.6 min to log compliance checks against a 3.0 min benchmark, I believe that removing the compliance-logging friction for frontline fleet coordinators will result in more of them completing their daily workflow in RouteLogic and lower churn risk, as measured by a 34% increase in compliance-check completion (from 48% to about 64%). I will protect Manager Compliance CSAT (3.9) and will make a go/no-go decision after 30 days.
