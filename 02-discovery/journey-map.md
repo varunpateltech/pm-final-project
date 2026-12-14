@@ -1,10 +1,10 @@
 # Future-State Journey Map: RouteLogic Velocity
 
-**Persona:** Fleet dispatcher at a regional delivery company or 3PL, coordinating a team of drivers in real time.
-**Goal:** Keep every route moving and every delivery on time, adjusting live to delays, breakdowns and failed drops.
-**Friction:** Reassignments take 8 to 15 minutes to reach drivers and the board shows stale status, so dispatch runs on WhatsApp and phone calls instead of RouteLogic.
+**Persona:** Fleet dispatcher: the frontline coordinator who assigns and reassigns drivers' routes in real time.
+**Goal:** Get route changes to drivers in time to act on them, and trust the board to show the true status of every stop.
+**Friction:** Reassignments take 8 to 15 minutes to reach drivers and the board shows stale status, so a WhatsApp group has become the real system (UXR-02, BUG-2044, BUG-2072).
 **Strategy:** Strip & accelerate. Reclaim operational simplicity by stripping away legacy noise and ensuring the tool is the fastest for everyday work.
-**Value proposition:** For frontline fleet coordinators at regional delivery companies, we will make real-time dispatch the fastest path in RouteLogic, with the core daily jobs a step away and enterprise compliance and reporting still there but out of their way, because our largest account is trialing a leaner competitor now.
+**Value proposition:** For frontline fleet coordinators, we will make RouteLogic the fastest tool for everyday work by stripping the distractions from the core daily actions and keeping the high-end enterprise capabilities available but out of their way, because our largest enterprise account is already trialing a leaner competitor.
 
 ## Timeline
 
@@ -39,10 +39,10 @@
    - **Internal state:** "What I see is what happened. Reporting is accurate for once."
    - **Pain point addressed:** Three-tap completion pushes drivers to text instead, leaving gaps (UXR-01, BUG-2055).
 
-Enterprise compliance and reporting stay available to admins, one click away, outside the dispatcher's main view.
+The high-end enterprise capabilities stay available, out of the everyday user's way.
 
 ## Three competitive advantages over the manual workaround
 
-1. **Faster than a message:** a reassignment reaches the driver sooner than typing it into a WhatsApp group.
-2. **One source of truth:** status, routes and proof of delivery live in one place, so nothing is re-entered after the shift.
-3. **Better data for the business:** dispatch happens inside RouteLogic, so the reporting the enterprise bought finally reflects reality.
+1. **Faster reassignments:** drivers get a route change in seconds, with no separate WhatsApp message.
+2. **One source of truth:** status, routes and proof of delivery live in one place, not across WhatsApp, texts and paper.
+3. **Better data for the business:** dispatch happens inside RouteLogic, so the admin reporting enterprise buyers value (UXR-10) reflects what happened.
