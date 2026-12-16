@@ -1,24 +1,20 @@
 # Roadmap, PRD & Prototype (Module 4)
 
-> **Module 4 · ★ Deliverable 4.** Repo file `04-roadmap/roadmap-prd-prototype.md`, part of your submission.
-> Do the lab in the **Module 4 · Lab 1 Guide** (linked from the Module 4 deck), then click **Copy as Markdown** and paste over this file, or click **Download .md** and upload the file here. Commit it either way.
-> It becomes the **Roadmap, PRD & Prototype** slide of your Module 6 final deck. (Your Module 4 · Lab 2 PRD sprint lands in `prd-and-prototype.md`.)
-
 ## Your strategic anchors
-- **Persona (Module 2): who are you solving for?:** _(not filled in)_
-- **Primary success metric (Module 3): your leading indicator:** _(not filled in)_
-- **Moment of misery (Module 2): the specific friction blocking the goal:** _(not filled in)_
-- **Guardrail metric (Module 3): what must not drop or break:** _(not filled in)_
+- **Persona (M2), who are you solving for?:** Fleet dispatcher: the frontline coordinator who assigns and reassigns drivers' routes in real time. This is the "Coordinators" role in the Module 3 data.
+- **Primary success metric (M3), your leading indicator:** Share of coordinators who complete Log Compliance Checks: from 48% to about 64% (a 34% relative increase) within 30 days of launch.
+- **Moment of misery (M2), the specific friction blocking the goal:** Admin work inside the daily dispatch workflow. Logging compliance checks takes 14.6 min vs a 3.0 min benchmark, and only 48% complete the step. Reassigned routes also take 8 to 15 min to reach drivers (BUG-2044), so dispatchers keep a WhatsApp group as the real system (UXR-02).
+- **Guardrail metric (M3), what must not drop or break:** Manager CSAT for Compliance, currently 3.9.
 
 ## Scan the backlog & set a human baseline
-- **Your instinctive "quick wins" before touching the AI (2 to 3 feature IDs and why):** _(not filled in)_
+- **My instinctive “quick wins” before touching the AI (2 to 3 feature IDs + why):** B1, because it goes straight at the 14.6 min compliance step that my metric measures. B6, because it removes the reassignment delay (BUG-2044) behind the WhatsApp workaround from my Module 2 research. B5, because it looks cheap and completion drops at every step of the workflow.
 
 ## Audit, override & decide
-- **Where you overrode the AI (feature, old and new score, why):** _(not filled in)_
-- **Did the AI over-value a Sales or Engineering request your Module 2 interviews do not support?:** _(not filled in)_
-- **Did it underweight something your Module 3 cohort or funnel data strongly supports?:** _(not filled in)_
+- **Where did you override the AI? (feature + old vs. new score + why):** B5 Step Progress Indicator, Value 3 → 4: the AI said coordinators don't lose their place, but the Module 3 funnel shows completion falling at every step (71% → 48% → 31% → 18%), so a days-long nudge on the open step is worth more. That makes it a Quick Win. B6 Driver Alert Notifications, Value 3 → 4: it fixes my Module 2 moment of misery (BUG-2044 is Critical, and UXR-02's dispatcher runs a WhatsApp group because of it). Not a 5, because it doesn't move compliance completion. B3 Shift Handoff Wizard, Value 2 → 3: handoff is the step right after compliance and the second-largest time gap (11.3 vs 4.5 min). I also moved B9 from "add if capacity remains" to Later.
+- **Did the AI over-value a Sales/Eng request your M2 interviews don’t support?:** No. It scored the only Sales request, B8 Fleet Analytics Manager View, at Value 1 and told me to decline it. I agree: managers already rate Reporting 4.5, and a regional manager calls the admin reporting "genuinely powerful" (UXR-10). The closest case was B9 (Legal/CS), which the AI linked to the manager guardrail. None of my 12 interviews mention audit exports, so it went to Later.
+- **Did it underweight something your M3 cohort/funnel data strongly supports?:** Yes. It underweighted B5, which targets the step-by-step drop in the workflow funnel, and B3, which targets the +6.8 min handoff gap. It also gave B2 only Value 3 although just 18% file the daily report (9.7 vs 3.0 min). I kept B2 at 3 and put it in Later, because AI auto-fill is too heavy for this team in the pilot.
 
 ## Generate your interactive roadmap
-- **Your "Now" lane: the 2 to 3 quick wins you will build first:** _(not filled in)_
-- **What you cut, and the "no" you are protecting the scope from:** _(not filled in)_
-- **Prototype or roadmap screenshot link:** _(not filled in)_
+- **My “Now” lane (this sprint), the 2 to 3 quick wins I’ll build first:** B1 One-Click Compliance Checklist (Value 5, Effort 2) and B5 Step Progress Indicator (Value 4, Effort 1). Only these two came out as Quick Wins, so I'm not padding the lane with a third. Next (GA, weeks 5 to 8): B6 and B3. Later: B2, B9 and B10.
+- **What I cut, and the “no” I’m protecting the scope from:** B4 Mobile-First Coordinator Dashboard (Value 3, Effort 5): months of mobile rebuild for 2 engineers. B7 Contextual AI ETA Display (Value 1, Effort 4): AI ETAs are used by only 11% of drivers and 23% of coordinators. B8 Fleet Analytics Manager View (Value 1, Effort 5): a Sales request for executives. The "no" protects the 4-week, 3-account pilot from anything that doesn't move compliance completion, including the headline AI features.
+- **Prototype/roadmap screenshot link (paste into your deliverables):** Roadmap screenshot: https://github.com/varunpateltech/pm-final-project/blob/main/04-roadmap/roadmap.png · Interactive roadmap (single HTML file, download and open in a browser): https://github.com/varunpateltech/pm-final-project/blob/main/04-roadmap/roadmap.html

@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>RouteLogic Velocity - One-Click Compliance Checklist (prototype)</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+  :root{
+    --bg:#f4f6f8; --panel:#ffffff; --ink:#1d2733; --muted:#5d6b7a; --line:#dde3ea;
+    --brand:#1f5fbf; --brand-soft:#e7effb; --pass:#1e7d4f; --pass-soft:#e3f4ec;
+    --fail:#b3261e; --fail-soft:#fbe9e7; --warn:#9a6700; --warn-soft:#fff4d6;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font-family:"Segoe UI",system-ui,-apple-system,Arial,sans-serif;background:var(--bg);color:var(--ink);font-size:15px;line-height:1.45}
+  button{font:inherit;cursor:pointer}
+  .app{max-width:980px;margin:0 auto;padding:16px}
+  .topbar{display:flex;align-items:center;justify-content:space-between;background:#16243a;color:#fff;padding:10px 16px;border-radius:8px}
+  .topbar .logo{font-weight:700;letter-spacing:.2px}
+  .topbar .logo span{font-weight:400;opacity:.75}
+  .topbar .who{font-size:13px;opacity:.85}
+  .steps{display:flex;gap:6px;margin:12px 0;flex-wrap:wrap}
+  .step{flex:1;min-width:150px;background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:8px 10px;font-size:13px;color:var(--muted)}
+  .step b{display:block;color:var(--ink);font-size:14px}
+  .step.done{border-color:#bfd8c9}
+  .step.done b::before{content:"\2713  ";color:var(--pass)}
+  .step.current{border:2px solid var(--brand);background:var(--brand-soft)}
+  .step.current b{color:var(--brand)}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:16px;margin-bottom:12px}
+  .card h2{margin:0 0 4px;font-size:18px}
+  .row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+  .muted{color:var(--muted)}
+  .small{font-size:13px}
+  .chip{display:inline-block;font-size:12px;font-weight:600;padding:2px 10px;border-radius:999px;border:1px solid}
+  .chip.todo{color:var(--warn);background:var(--warn-soft);border-color:#f0d58a}
+  .chip.done{color:var(--pass);background:var(--pass-soft);border-color:#a9d9bf}
+  .chip.attn{color:var(--fail);background:var(--fail-soft);border-color:#efb7b1}
+  .btn{border:1px solid var(--brand);background:var(--brand);color:#fff;padding:9px 18px;border-radius:6px;font-weight:600}
+  .btn.secondary{background:#fff;color:var(--brand)}
+  .btn.link{background:none;border:none;color:var(--brand);padding:4px 0;font-weight:600}
+  .btn.danger{background:var(--fail);border-color:var(--fail)}
+  .btn[aria-disabled="true"]{background:#c4ccd6;border-color:#c4ccd6;color:#fff;cursor:not-allowed}
+  table{border-collapse:collapse;width:100%;font-size:14px}
+  th,td{text-align:left;padding:6px 8px;border-bottom:1px solid var(--line)}
+  th{color:var(--muted);font-weight:600;font-size:12px;text-transform:uppercase;letter-spacing:.3px}
+  .strip{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+  .strip div{background:#f7f9fb;border:1px solid var(--line);border-radius:6px;padding:8px 10px}
+  .strip label{display:block;font-size:11px;text-transform:uppercase;letter-spacing:.4px;color:var(--muted)}
+  .strip .val{font-weight:600}
+  .strip .missing{border-color:#f0d58a;background:var(--warn-soft)}
+  .strip .missing .val{color:var(--warn)}
+  .opt{border:1px solid var(--line);background:#fff;border-radius:999px;padding:3px 10px;font-size:12px;margin:4px 4px 0 0}
+  .opt.sel{background:var(--brand);border-color:var(--brand);color:#fff}
+  .meta{display:flex;gap:18px;align-items:center;font-size:14px;margin:12px 0 4px}
+  .meta b{font-variant-numeric:tabular-nums}
+  .check{border:1px solid var(--line);border-radius:6px;padding:10px 12px;margin-top:8px;background:#fff}
+  .check.hl{border:2px solid var(--warn);background:var(--warn-soft)}
+  .check .name{font-weight:600}
+  .check .hint{font-size:12px;color:var(--muted)}
+  .toggle{display:flex;gap:6px}
+  .toggle button{min-width:78px;padding:6px 12px;border-radius:6px;border:1px solid var(--line);background:#fff;font-weight:600;color:var(--muted)}
+  .toggle .p.on{background:var(--pass);border-color:var(--pass);color:#fff}
+  .toggle .f.on{background:var(--fail);border-color:var(--fail);color:#fff}
+  .reason{margin-top:8px}
+  .reason label{font-size:12px;color:var(--fail);font-weight:600}
+  .reason input{width:100%;padding:7px 9px;border:1px solid #efb7b1;border-radius:6px;font:inherit}
+  .validation{color:var(--fail);font-weight:600;font-size:14px;min-height:20px}
+  .footer-bar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:14px;flex-wrap:wrap}
+  .banner{border-radius:8px;padding:14px 16px;font-size:18px;font-weight:700;margin-bottom:12px}
+  .banner.ok{background:var(--pass-soft);color:var(--pass);border:1px solid #a9d9bf}
+  .empty{text-align:center;padding:36px 16px}
+  .empty h2{margin-bottom:6px}
+  .kv{display:grid;grid-template-columns:180px 1fr;gap:4px 12px;font-size:14px}
+  .kv dt{color:var(--muted)}
+  .kv dd{margin:0;font-weight:600}
+  .modal-bg{position:fixed;inset:0;background:rgba(15,25,40,.45);display:flex;align-items:center;justify-content:center}
+  .modal{background:#fff;border-radius:8px;padding:20px;max-width:420px}
+  .modal h3{margin:0 0 8px}
+  .proto{margin-top:24px;border:1px dashed #9aa7b5;border-radius:8px;padding:12px 14px;background:#eef1f4;font-size:13px}
+  .proto h4{margin:0 0 8px;font-size:13px;text-transform:uppercase;letter-spacing:.5px;color:var(--muted)}
+  .proto select{font:inherit;padding:3px 6px}
+  .proto .log{max-height:150px;overflow:auto;background:#fff;border:1px solid var(--line);border-radius:6px;padding:6px 8px;font-family:Consolas,monospace;font-size:12px;margin-top:8px}
+  .flag{color:var(--warn);font-weight:700}
+</style>
+</head>
+<body>
+<div class="app" id="app"></div>
+
+<script>
+/* ------------------------------------------------------------------
+   Mock data (hardcoded per PRD technical constraints)
+------------------------------------------------------------------- */
+var COORDINATOR = "Priya Shah";
+var BENCHMARK_S = 180;          // 3.0 min benchmark
+var FAST_FLAG_S = 20;           // "fast completion" internal flag threshold
+
+var DISPATCH_FULL = {
+  driver: "Marcus Lee (D-0417)",
+  vehicle: "Van 214 · box truck · plate RL-4821",
+  route: "Route 17 · Northside Loop (14 stops)",
+  shift: "Day · 06:00–14:00"
+};
+var SHIFT_OPTIONS = ["Day · 06:00–14:00", "Swing · 14:00–22:00", "Night · 22:00–06:00"];
+
+var CHECKS = [
+  { id: "hos",     name: "Driver hours-of-service within daily limit", hint: "Confirm hours remaining cover this route" },
+  { id: "license", name: "Driver license and medical card valid",       hint: "Not expired, correct vehicle class" },
+  { id: "pretrip", name: "Vehicle pre-trip inspection completed",       hint: "Inspection report on file for today" },
+  { id: "brakes",  name: "Brakes and tires in safe condition",          hint: "No open defects reported" },
+  { id: "lights",  name: "Lights, signals and mirrors working",         hint: "No open defects reported" },
+  { id: "cargo",   name: "Load secured and within weight limit",        hint: "Manifest weight under vehicle limit" }
+];
+
+/* ------------------------------------------------------------------
+   Single in-memory state object (stands in for React useState)
+------------------------------------------------------------------- */
+var state = {
+  screen: "entry",              // entry | checklist | done
+  scenario: "normal",           // normal | missingShift | noDispatch | loadFail
+  checksLoaded: false,
+  answers: {},                  // id -> "pass" | "fail"
+  reasons: {},                  // id -> text
+  shiftChoice: null,
+  startedAt: null,
+  submitting: false,
+  highlight: null,              // id of highlighted row, or "shift"
+  blockedMsg: "",
+  showLeave: false,
+  todayRecord: null,            // saved record for today (prevents duplicates)
+  viewingRecord: null,
+  lastTiming: null,
+  events: [],
+  stats: { started: 0, completed: 0 }
+};
+var timerHandle = null;
+
+/* ------------------------------------------------------------------
+   Helpers
+------------------------------------------------------------------- */
+function esc(s){ return String(s == null ? "" : s).replace(/[&<>"']/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c]; }); }
+function pad(n){ return n < 10 ? "0" + n : "" + n; }
+function todayLabel(){ return new Date().toLocaleDateString(undefined, { weekday: "long", year: "numeric", month: "long", day: "numeric" }); }
+function timeStamp(d){ return d.getFullYear() + "-" + pad(d.getMonth()+1) + "-" + pad(d.getDate()) + " " + pad(d.getHours()) + ":" + pad(d.getMinutes()) + ":" + pad(d.getSeconds()); }
+function clock(s){ return Math.floor(s/60) + ":" + pad(s % 60); }
+function minSec(s){ var m = Math.floor(s/60), r = s % 60; return m > 0 ? (m + " min " + r + " s") : (r + " s"); }
+function elapsed(){ return state.startedAt ? Math.floor((Date.now() - state.startedAt) / 1000) : 0; }
+function logEvent(name, detail){
+  state.events.unshift(timeStamp(new Date()) + "  " + COORDINATOR + "  " + name + (detail ? "  " + detail : ""));
+}
+function checkName(id){ for (var i = 0; i < CHECKS.length; i++) if (CHECKS[i].id === id) return CHECKS[i].name; return id; }
+
+function dispatchRecord(){
+  if (state.scenario === "noDispatch") return null;
+  var d = { driver: DISPATCH_FULL.driver, vehicle: DISPATCH_FULL.vehicle, route: DISPATCH_FULL.route, shift: DISPATCH_FULL.shift };
+  if (state.scenario === "missingShift") d.shift = null;   // never invent a value
+  return d;
+}
+
+/* Returns the list of blocking issues, in on-screen order. */
+function issues(){
+  var list = [];
+  var d = dispatchRecord();
+  if (d && !d.shift && !state.shiftChoice) list.push({ type: "shift", id: "shift" });
+  CHECKS.forEach(function(c){
+    var a = state.answers[c.id];
+    if (!a) list.push({ type: "unanswered", id: c.id });
+    else if (a === "fail" && (state.reasons[c.id] || "").trim().length < 3) list.push({ type: "reason", id: c.id });
+  });
+  return list;
+}
+function answeredCount(){ return CHECKS.filter(function(c){ return !!state.answers[c.id]; }).length; }
+
+/* ------------------------------------------------------------------
+   Rendering
+------------------------------------------------------------------- */
+function render(){
+  var html = topbar();
+  if (state.screen === "entry") html += entryScreen();
+  else if (state.screen === "checklist") html += checklistScreen();
+  else html += doneScreen();
+  html += prototypePanel();
+  if (state.showLeave) html += leaveModal();
+  document.getElementById("app").innerHTML = html;
+  if (state.screen === "checklist") updateLive();
+}
+
+function topbar(){
+  return '<div class="topbar"><div class="logo">RouteLogic <span>Velocity · Dispatch</span></div>' +
+         '<div class="who">Coordinator: ' + esc(COORDINATOR) + '</div></div>';
+}
+
+function stepsHeader(){
+  var steps = [
+    ["Assign routes", "done"], ["Confirm drivers", "done"],
+    ["Log Compliance Checks", "current"], ["Release to drivers", ""]
+  ];
+  return '<div class="steps">' + steps.map(function(s, i){
+    return '<div class="step ' + s[1] + '"><span>Step ' + (i+1) + '</span><b>' + s[0] + '</b></div>';
+  }).join("") + '</div>';
+}
+
+/* Screen 1: entry point inside the dispatch workflow */
+function entryScreen(){
+  var done = !!state.todayRecord;
+  var chip = done ? '<span class="chip done">Done today</span>' : '<span class="chip todo">Not started</span>';
+  var btn = done
+    ? '<button class="btn secondary" data-action="viewLog">View today\'s log</button>'
+    : '<button class="btn" data-action="start">Start checks</button>';
+  var d = dispatchRecord();
+  var dispatchTable = d
+    ? '<table><tr><th>Driver</th><th>Vehicle</th><th>Route</th><th>Shift</th><th>Status</th></tr>' +
+      '<tr><td>' + esc(d.driver) + '</td><td>' + esc(d.vehicle) + '</td><td>' + esc(d.route) + '</td><td>' +
+      (d.shift ? esc(d.shift) : '<span class="flag">Missing</span>') + '</td><td>Assigned</td></tr></table>'
+    : '<p class="muted small">No active dispatch on the board.</p>';
+
+  return stepsHeader() +
+    '<div class="card"><div class="row"><div><h2>Log Compliance Checks ' + chip + '</h2>' +
+    '<div>' + CHECKS.length + ' checks · about 3 min</div>' +
+    '<div class="muted small">' + esc(todayLabel()) + ' · ' + esc(COORDINATOR) + '</div></div>' +
+    '<div>' + btn + '</div></div></div>' +
+    '<div class="card"><h2 style="font-size:15px">Today\'s dispatch</h2>' + dispatchTable + '</div>';
+}
+
+/* Screen 2: one-screen checklist */
+function checklistScreen(){
+  var d = dispatchRecord();
+  var head = '<div class="row" style="margin:12px 0"><button class="btn link" data-action="leave">&larr; Back to dispatch</button>' +
+             '<span class="muted small">Dispatch &rsaquo; Log Compliance Checks</span></div>';
+
+  if (!d){
+    return head + '<div class="card empty"><h2>No active dispatch to log against</h2>' +
+      '<p class="muted">Compliance checks are logged against an active dispatch record. Nothing has been filled in.</p>' +
+      '<button class="btn secondary" data-action="backNoForm">Back to dispatch</button></div>';
+  }
+
+  var shiftCell;
+  if (d.shift) shiftCell = '<div><label>Shift</label><span class="val">' + esc(d.shift) + '</span></div>';
+  else {
+    shiftCell = '<div class="missing" id="row-shift"><label>Shift</label><span class="val">' +
+      (state.shiftChoice ? esc(state.shiftChoice) : 'Missing') + '</span><div class="small muted">Not in dispatch record. Select one:</div>' +
+      SHIFT_OPTIONS.map(function(o){
+        return '<button class="opt' + (state.shiftChoice === o ? ' sel' : '') + '" data-action="shift" data-val="' + esc(o) + '">' + esc(o) + '</button>';
+      }).join("") + '</div>';
+  }
+  var strip = '<div class="strip">' +
+    '<div><label>Driver</label><span class="val">' + esc(d.driver) + '</span></div>' +
+    '<div><label>Vehicle</label><span class="val">' + esc(d.vehicle) + '</span></div>' +
+    '<div><label>Route</label><span class="val">' + esc(d.route) + '</span></div>' +
+    shiftCell + '</div><div class="small muted" style="margin-top:6px">Pre-filled from the dispatch record (read-only).</div>';
+
+  if (!state.checksLoaded){
+    return head + '<div class="card">' + strip + '</div>' +
+      '<div class="card empty"><h2>Couldn\'t load today\'s required checks</h2>' +
+      '<p class="muted">No checks are shown so that an incomplete list can\'t be submitted.</p>' +
+      '<button class="btn" data-action="retry">Retry</button></div>';
+  }
+
+  var rows = CHECKS.map(function(c){
+    var a = state.answers[c.id];
+    var reason = a === "fail"
+      ? '<div class="reason"><label for="reason-' + c.id + '">Reason for Fail (required, at least 3 characters)</label>' +
+        '<input id="reason-' + c.id + '" data-reason="' + c.id + '" maxlength="140" value="' + esc(state.reasons[c.id] || "") + '" placeholder="e.g. Left rear tire below tread limit"></div>'
+      : '';
+    return '<div class="check' + (state.highlight === c.id ? ' hl' : '') + '" id="row-' + c.id + '"><div class="row">' +
+      '<div><div class="name">' + esc(c.name) + '</div><div class="hint">' + esc(c.hint) + '</div></div>' +
+      '<div class="toggle">' +
+        '<button class="p' + (a === "pass" ? ' on' : '') + '" data-action="answer" data-id="' + c.id + '" data-val="pass" aria-pressed="' + (a === "pass") + '">Pass</button>' +
+        '<button class="f' + (a === "fail" ? ' on' : '') + '" data-action="answer" data-id="' + c.id + '" data-val="fail" aria-pressed="' + (a === "fail") + '">Fail</button>' +
+      '</div></div>' + reason + '</div>';
+  }).join("");
+
+  return head + '<div class="card">' + strip +
+    '<div class="meta"><span id="counter"></span><span>Elapsed <b id="elapsed">' + clock(elapsed()) + '</b></span></div>' +
+    '<div class="small muted" style="margin-top:6px">Example checks (placeholders until the required list is confirmed with compliance managers)</div>' +
+    rows +
+    '<div class="footer-bar"><div class="validation" id="validation"></div>' +
+    '<button class="btn" id="submit" data-action="submit">Submit compliance log</button></div></div>';
+}
+
+/* Live parts of screen 2 that update without a full re-render (keeps input focus) */
+function updateLive(){
+  var counter = document.getElementById("counter");
+  if (!counter) return;
+  counter.innerHTML = '<b>' + answeredCount() + ' of ' + CHECKS.length + '</b> checks answered';
+  var list = issues();
+  var btn = document.getElementById("submit");
+  btn.setAttribute("aria-disabled", (list.length > 0 || state.submitting) ? "true" : "false");
+  var msg = state.blockedMsg;
+  var firstReason = list.filter(function(i){ return i.type === "reason"; })[0];
+  if (firstReason) msg = "Add a reason for: " + checkName(firstReason.id);
+  else if (list.length === 0) msg = "";
+  document.getElementById("validation").textContent = msg;
+}
+
+/* Screen 3: confirmation */
+function doneScreen(){
+  var r = state.viewingRecord;
+  var failed = r.results.filter(function(x){ return x.result === "Fail"; });
+  var label = failed.length ? '<span class="chip attn">Needs manager attention</span>' : '<span class="chip done">Complete</span>';
+  var within = r.time_to_complete_s <= BENCHMARK_S;
+  var failedList = failed.length
+    ? '<table><tr><th>Failed check</th><th>Reason</th></tr>' + failed.map(function(f){
+        return '<tr><td>' + esc(f.check) + '</td><td>' + esc(f.reason) + '</td></tr>'; }).join("") + '</table>'
+    : '<p class="muted small">No failed checks.</p>';
+  var all = '<table><tr><th>Check</th><th>Result</th><th>Failure reason</th></tr>' + r.results.map(function(x){
+      return '<tr><td>' + esc(x.check) + '</td><td>' + (x.result === "Pass" ? '<span style="color:var(--pass);font-weight:600">Pass</span>' : '<span style="color:var(--fail);font-weight:600">Fail</span>') +
+             '</td><td>' + esc(x.reason || "") + '</td></tr>'; }).join("") + '</table>';
+
+  return '<div style="margin-top:12px"></div>' +
+    '<div class="banner ok">&#10003; Compliance log saved</div>' +
+    '<div class="card"><div class="row"><h2>Record ' + esc(r.record_id) + '</h2>' + label + '</div>' +
+    '<dl class="kv" style="margin-top:10px">' +
+      '<dt>Timestamp</dt><dd>' + esc(r.submitted_at) + '</dd>' +
+      '<dt>Coordinator</dt><dd>' + esc(r.coordinator) + '</dd>' +
+      '<dt>Driver</dt><dd>' + esc(r.driver) + '</dd>' +
+      '<dt>Vehicle</dt><dd>' + esc(r.vehicle) + '</dd>' +
+      '<dt>Route</dt><dd>' + esc(r.route) + '</dd>' +
+      '<dt>Shift</dt><dd>' + esc(r.shift) + (r.shift_source !== "dispatch record" ? ' <span class="muted small">(selected by coordinator; missing from dispatch record)</span>' : '') + '</dd>' +
+      '<dt>Result</dt><dd>' + r.passed + ' passed · ' + r.failed + ' failed</dd>' +
+      '<dt>Time taken</dt><dd>Completed in ' + minSec(r.time_to_complete_s) +
+        ' <span class="muted small">(benchmark 3.0 min · ' + (within ? 'within benchmark' : 'over benchmark') + ')</span></dd>' +
+    '</dl></div>' +
+    '<div class="card"><h2 style="font-size:15px">Failed checks</h2>' + failedList + '</div>' +
+    '<div class="card"><details><summary><b>All check results (as saved for manager review)</b></summary><div style="margin-top:8px">' + all + '</div></details></div>' +
+    '<button class="btn" data-action="backDone">Back to dispatch</button>';
+}
+
+function leaveModal(){
+  return '<div class="modal-bg"><div class="modal"><h3>Leave the checklist?</h3>' +
+    '<p>Your answers will be lost. Saving a draft isn\'t available yet, so you\'ll need to start again.</p>' +
+    '<div class="row" style="justify-content:flex-end"><button class="btn secondary" data-action="stay">Keep going</button>' +
+    '<button class="btn danger" data-action="confirmLeave">Leave and discard</button></div></div></div>';
+}
+
+function prototypePanel(){
+  var s = state.stats;
+  var rate = s.started ? Math.round(100 * s.completed / s.started) + "%" : "–";
+  var t = state.lastTiming;
+  var editable = state.screen === "entry";
+  return '<div class="proto"><h4>Prototype controls and tracking (not part of the product UI)</h4>' +
+    '<div class="row" style="justify-content:flex-start;gap:16px">' +
+      '<label>Scenario: <select data-action="scenario"' + (editable ? '' : ' disabled') + '>' +
+        opt("normal", "Normal dispatch record") + opt("missingShift", "Dispatch record missing shift") +
+        opt("noDispatch", "No active dispatch record") + opt("loadFail", "Required checks fail to load (first try)") +
+      '</select></label>' +
+      '<button class="btn secondary" style="padding:4px 10px" data-action="resetDay"' + (editable ? '' : ' disabled') + '>Reset day (clear today\'s log)</button>' +
+    '</div>' +
+    '<div style="margin-top:8px">Coordinator <b>' + esc(COORDINATOR) + '</b> · step started: <b>' + s.started + '</b> · step completed: <b>' + s.completed +
+      '</b> · completion rate: <b>' + rate + '</b>' +
+      (t ? ' · last time-to-complete: <b>' + t.seconds + ' s</b>' + (t.fast ? ' <span class="flag">[internal flag: fast completion]</span>' : '') : '') +
+    '</div>' +
+    '<div class="log">' + (state.events.length ? state.events.map(esc).join("<br>") : "No events yet.") + '</div></div>';
+  function opt(v, label){ return '<option value="' + v + '"' + (state.scenario === v ? ' selected' : '') + '>' + label + '</option>'; }
+}
+
+/* ------------------------------------------------------------------
+   Actions
+------------------------------------------------------------------- */
+function resetForm(){
+  state.answers = {}; state.reasons = {}; state.shiftChoice = null;
+  state.highlight = null; state.blockedMsg = ""; state.submitting = false; state.showLeave = false;
+  stopTimer(); state.startedAt = null;
+}
+function startTimer(){
+  stopTimer();
+  timerHandle = setInterval(function(){
+    var el = document.getElementById("elapsed");
+    if (el) el.textContent = clock(elapsed());
+  }, 1000);
+}
+function stopTimer(){ if (timerHandle){ clearInterval(timerHandle); timerHandle = null; } }
+
+function start(){
+  if (state.todayRecord) return;           // no duplicate record
+  resetForm();
+  state.screen = "checklist";
+  if (!dispatchRecord()){ render(); return; } // no form, no tracking
+  state.checksLoaded = state.scenario !== "loadFail";
+  state.startedAt = Date.now();
+  state.stats.started++;
+  logEvent("step_started");
+  startTimer();
+  render();
+}
+
+function answer(id, val){
+  var prev = state.answers[id];
+  state.answers[id] = val;
+  if (val === "pass") delete state.reasons[id];       // Fail -> Pass discards reason
+  if (state.highlight === id) { state.highlight = null; state.blockedMsg = ""; }
+  render();
+  if (val === "fail" && prev !== "fail"){
+    var input = document.getElementById("reason-" + id);
+    if (input) input.focus();
+  }
+}
+
+function trySubmit(){
+  if (state.submitting) return;                         // double tap guard
+  var list = issues();
+  if (list.length){
+    var first = list[0];
+    state.highlight = first.id;
+    if (first.type === "shift") state.blockedMsg = "Select the shift (missing from the dispatch record).";
+    else if (first.type === "unanswered") state.blockedMsg = "Answer every check before submitting. Next: " + checkName(first.id);
+    else state.blockedMsg = "Add a reason for: " + checkName(first.id);
+    render();
+    var row = document.getElementById("row-" + first.id);
+    if (row) row.scrollIntoView({ block: "center", behavior: "smooth" });
+    if (first.type === "reason"){ var inp = document.getElementById("reason-" + first.id); if (inp) inp.focus(); }
+    return;
+  }
+  state.submitting = true;
+  document.getElementById("submit").setAttribute("aria-disabled", "true");
+
+  var seconds = elapsed();
+  stopTimer();
+  var d = dispatchRecord();
+  var now = new Date();
+  var results = CHECKS.map(function(c){
+    return { check: c.name, result: state.answers[c.id] === "pass" ? "Pass" : "Fail",
+             reason: state.answers[c.id] === "fail" ? state.reasons[c.id].trim() : "" };
+  });
+  var failed = results.filter(function(x){ return x.result === "Fail"; }).length;
+  // Record fields mirror the manager review format (mock structure)
+  var record = {
+    record_id: "CL-" + now.getFullYear() + pad(now.getMonth()+1) + pad(now.getDate()) + "-0417",
+    submitted_at: timeStamp(now),
+    coordinator: COORDINATOR,
+    driver: d.driver, vehicle: d.vehicle, route: d.route,
+    shift: d.shift || state.shiftChoice,
+    shift_source: d.shift ? "dispatch record" : "selected by coordinator",
+    results: results,
+    passed: results.length - failed, failed: failed,
+    status: failed ? "Needs manager attention" : "Complete",
+    time_to_complete_s: seconds
+  };
+  var fast = seconds < FAST_FLAG_S;
+  state.todayRecord = record;
+  state.viewingRecord = record;
+  state.stats.completed++;
+  state.lastTiming = { seconds: seconds, fast: fast };
+  logEvent("step_completed", "time_to_complete=" + seconds + "s" + (fast ? "  flag=fast_completion" : "") + "  status=" + record.status);
+  state.screen = "done";
+  render();
+  window.scrollTo(0, 0);
+}
+
+function backToDispatch(){ resetForm(); state.screen = "entry"; render(); window.scrollTo(0, 0); }
+
+/* ------------------------------------------------------------------
+   Event delegation
+------------------------------------------------------------------- */
+document.addEventListener("click", function(e){
+  var t = e.target.closest("[data-action]");
+  if (!t || t.tagName === "SELECT") return;
+  var a = t.getAttribute("data-action");
+  if (a === "start") start();
+  else if (a === "viewLog"){ state.viewingRecord = state.todayRecord; state.screen = "done"; render(); }
+  else if (a === "answer") answer(t.getAttribute("data-id"), t.getAttribute("data-val"));
+  else if (a === "shift"){ state.shiftChoice = t.getAttribute("data-val"); if (state.highlight === "shift"){ state.highlight = null; state.blockedMsg = ""; } render(); }
+  else if (a === "submit") trySubmit();
+  else if (a === "retry"){ state.checksLoaded = true; logEvent("checks_list_retry", "loaded"); render(); }
+  else if (a === "leave"){
+    if (!state.checksLoaded || !dispatchRecord()) { leaveNow(); return; }
+    state.showLeave = true; render();
+  }
+  else if (a === "stay"){ state.showLeave = false; render(); }
+  else if (a === "confirmLeave") leaveNow();
+  else if (a === "backNoForm") backToDispatch();
+  else if (a === "backDone") backToDispatch();
+  else if (a === "resetDay"){ state.todayRecord = null; state.viewingRecord = null; logEvent("prototype_reset_day"); render(); }
+});
+function leaveNow(){
+  if (state.startedAt) logEvent("step_abandoned", "answers discarded");
+  backToDispatch();
+}
+document.addEventListener("input", function(e){
+  var id = e.target.getAttribute && e.target.getAttribute("data-reason");
+  if (!id) return;
+  state.reasons[id] = e.target.value;
+  if (state.highlight === id && e.target.value.trim().length >= 3){
+    state.highlight = null; state.blockedMsg = "";
+    var row = document.getElementById("row-" + id); if (row) row.classList.remove("hl");
+  }
+  updateLive();
+});
+document.addEventListener("change", function(e){
+  if (e.target.getAttribute && e.target.getAttribute("data-action") === "scenario"){
+    state.scenario = e.target.value;
+    logEvent("prototype_scenario", state.scenario);
+    render();
+  }
+});
+
+render();
+</script>
+</body>
+</html>

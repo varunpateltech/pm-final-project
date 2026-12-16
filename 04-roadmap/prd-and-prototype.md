@@ -1,17 +1,13 @@
 # PRD & Prototype Sprint (Module 4)
 
-> **Module 4 · Lab 2.** Repo file `04-roadmap/prd-and-prototype.md`, part of your submission.
-> Do the lab in the **Module 4 · Lab 2 Guide** (linked from the Module 4 deck), then click **Copy as Markdown** and paste over this file, or click **Download .md** and upload the file here. Commit it either way.
-> It deepens the top feature from your `roadmap-prd-prototype.md`.
-
 ## Pick & scope with MoSCoW
-- **The "Now" feature you are scoping (name and one-line core description):** _(not filled in)_
-- **Your finalized Must-Haves (after overriding the AI):** _(not filled in)_
-- **What you demoted from Must to Should or Won't, and why:** _(not filled in)_
+- **The “Now” feature I’m scoping (name + one-line core description):** B1 One-Click Compliance Checklist: collapses the 14.6 min compliance step (3.0 min benchmark) into one pre-filled screen where the coordinator taps Pass or Fail for each check and submits once.
+- **My finalized Must-Haves (after overriding the AI):** 1) Form pre-filled from the dispatch record (driver, vehicle, route, shift), so nothing is retyped. 2) One screen with all of today's required checks, opened from the dispatch workflow. 3) One tap per check (Pass or Fail); a failed check needs a short reason before submit. 4) One submit that saves a complete record in the format managers review today. 5) Completion and time-to-complete tracking per coordinator, to measure 48% → about 64% and 14.6 → about 3 min.
+- **What I demoted from Must → Should/Won’t, and why:** The AI listed 7 Must-Haves, too many for 2 engineers in a 4-week pilot. I moved "default-to-pass" (every check pre-set to Pass) from Must to Won't. It could produce compliance records nobody actually checked, the course never says which checks are required, and it would put the Manager Compliance CSAT guardrail (3.9) at risk. I also merged "entry point inside the workflow" into Must 2 and "reason required on failed checks" into Must 3.
 
 ## Generate your Simplified PRD
-- **One thing your PRD makes explicit that a vague brief would have missed:** _(not filled in)_
+- **One thing my PRD makes explicit that a vague brief would have missed:** The safety guard. Every Pass or Fail must come from an explicit tap, nothing is pre-answered, and a missing dispatch value shows "Missing" instead of being guessed. A vague brief like "make compliance one click" would have led straight to default-to-pass.
 
 ## Prompt-to-prototype sprint
-- **Where the prototype revealed a gap in your PRD logic (what you updated):** _(not filled in)_
-- **Your prototype, as a link or a screenshot:** _(not filled in)_
+- **Where did the prototype reveal a gap in my PRD logic? (what I had to update):** The PRD never said which compliance checks exist, so the prototype had to invent six (hours of service, licence, brakes and so on) and showed them as if they were real requirements. I added a rule to the PRD that the checks are placeholders until confirmed with compliance managers, because Legal owns the list, and asked the tool to label them on screen. The PRD also doesn't define the manager review format, so the saved record's fields are mock too.
+- **My prototype, as a link or a screenshot (publish or share from your tool; in Lovable that is Share → Share Preview, in Bolt Publish → Web. No share URL? Screenshot the working flow):** Working flow screenshots (the 2 min 30 s time is a simulated run): https://github.com/varunpateltech/pm-final-project/blob/main/04-roadmap/prototype-checklist.png and https://github.com/varunpateltech/pm-final-project/blob/main/04-roadmap/prototype-confirmation.png · Clickable prototype (single HTML file, download and open in a browser): https://github.com/varunpateltech/pm-final-project/blob/main/04-roadmap/prototype.html
